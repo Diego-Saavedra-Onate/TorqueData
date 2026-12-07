@@ -3,10 +3,26 @@ import 'package:flutter/services.dart';
 import '../core/theme/app_theme.dart';
 import '../models/vehiculo_model.dart';
 
-class FichaTecnicaScreen extends StatelessWidget {
+class FichaTecnicaScreen extends StatefulWidget {
   final VehiculoModel vehiculo;
 
   const FichaTecnicaScreen({super.key, required this.vehiculo});
+
+  @override
+  State<FichaTecnicaScreen> createState() => _FichaTecnicaScreenState();
+}
+
+class _FichaTecnicaScreenState extends State<FichaTecnicaScreen> {
+  // null = Todas las pautas | 10000, 20000, 40000 = Pauta acumulada de servicio
+  int? _pautaSeleccionada;
+
+  List<RepuestoItem> get _repuestosFiltrados {
+    final lista = widget.vehiculo.repuestos;
+    if (_pautaSeleccionada == null) return lista;
+    return lista
+        .where((item) => _pautaSeleccionada! % item.pautaKm == 0)
+        .toList();
+  }
 
   void _copiarCodigo(BuildContext context, String etiqueta, String codigo) {
     Clipboard.setData(ClipboardData(text: codigo));
@@ -22,6 +38,9 @@ class FichaTecnicaScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final vehiculo = widget.vehiculo;
+    final repuestosVisibles = _repuestosFiltrados;
+
     return DefaultTabController(
       length: 3,
       child: Scaffold(
@@ -75,139 +94,206 @@ class FichaTecnicaScreen extends StatelessWidget {
             Expanded(
               child: TabBarView(
                 children: [
-                  // PESTAÑA 1: REPUESTOS OEM Y EQUIVALENTES
-                  ListView.builder(
-                    padding: const EdgeInsets.all(14),
-                    itemCount: vehiculo.repuestos.length,
-                    itemBuilder: (context, index) {
-                      final item = vehiculo.repuestos[index];
-                      return Card(
-                        margin: const EdgeInsets.only(bottom: 12),
-                        child: Padding(
-                          padding: const EdgeInsets.all(14),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                  // PESTAÑA 1: REPUESTOS OEM + FILTRO DE PAUTA POR KM
+                  Column(
+                    children: [
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 10,
+                        ),
+                        decoration: const BoxDecoration(
+                          color: AppTheme.fondoPrincipal,
+                          border: Border(
+                            bottom: BorderSide(color: AppTheme.bordeSutil),
+                          ),
+                        ),
+                        child: SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Row(
                             children: [
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Expanded(
-                                    child: Text(
-                                      item.categoria,
-                                      style: const TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 16,
-                                      ),
-                                    ),
-                                  ),
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 8,
-                                      vertical: 4,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: AppTheme.bordeSutil,
-                                      borderRadius: BorderRadius.circular(6),
-                                    ),
-                                    child: Text(
-                                      'Cada ${item.pautaKm ~/ 1000}k km',
-                                      style: const TextStyle(fontSize: 12),
-                                    ),
-                                  ),
-                                ],
+                              const Icon(
+                                Icons.filter_list,
+                                size: 18,
+                                color: AppTheme.ambarTaller,
                               ),
-                              const SizedBox(height: 10),
-                              InkWell(
-                                borderRadius: BorderRadius.circular(8),
-                                onTap: () => _copiarCodigo(
-                                  context,
-                                  'OEM ${item.categoria}',
-                                  item.codigoOem,
-                                ),
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 12,
-                                    vertical: 8,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: AppTheme.ambarTaller.withValues(
-                                      alpha: 0.14,
-                                    ),
-                                    borderRadius: BorderRadius.circular(8),
-                                    border: Border.all(
-                                      color: AppTheme.ambarTaller,
-                                    ),
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      const Text(
-                                        'OEM: ',
-                                        style: TextStyle(
-                                          fontWeight: FontWeight.bold,
-                                          color: AppTheme.ambarTaller,
-                                        ),
-                                      ),
-                                      Text(
-                                        item.codigoOem,
-                                        style: const TextStyle(
-                                          fontFamily: 'monospace',
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: 15,
-                                        ),
-                                      ),
-                                      const SizedBox(width: 8),
-                                      const Icon(
-                                        Icons.copy,
-                                        size: 16,
-                                        color: AppTheme.ambarTaller,
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(height: 8),
-                              Text(
-                                item.especificacion,
-                                style: const TextStyle(
-                                  color: AppTheme.textoSecundario,
-                                  fontSize: 13,
-                                ),
-                              ),
-                              const Divider(height: 20),
-                              const Text(
-                                'Equivalentes (toca para copiar):',
-                                style: TextStyle(
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 12,
-                                  color: AppTheme.textoSecundario,
-                                ),
-                              ),
-                              const SizedBox(height: 8),
-                              Wrap(
-                                spacing: 8,
-                                runSpacing: 6,
-                                children: item.equivalentes.map((eq) {
-                                  return ActionChip(
-                                    backgroundColor: AppTheme.fondoPrincipal,
-                                    side: const BorderSide(
-                                      color: AppTheme.bordeSutil,
-                                    ),
-                                    label: Text('${eq.marca}: ${eq.codigo}'),
-                                    onPressed: () => _copiarCodigo(
-                                      context,
-                                      eq.marca,
-                                      eq.codigo,
-                                    ),
-                                  );
-                                }).toList(),
-                              ),
+                              const SizedBox(width: 8),
+                              _buildPautaChip('Todas', null),
+                              const SizedBox(width: 6),
+                              _buildPautaChip('Pauta 10k km', 10000),
+                              const SizedBox(width: 6),
+                              _buildPautaChip('Pauta 20k km', 20000),
+                              const SizedBox(width: 6),
+                              _buildPautaChip('Pauta 40k km', 40000),
                             ],
                           ),
                         ),
-                      );
-                    },
+                      ),
+                      Expanded(
+                        child: repuestosVisibles.isEmpty
+                            ? const Center(
+                                child: Text(
+                                  'No hay repuestos registrados para esta pauta.',
+                                  style: TextStyle(
+                                    color: AppTheme.textoSecundario,
+                                  ),
+                                ),
+                              )
+                            : ListView.builder(
+                                padding: const EdgeInsets.all(14),
+                                itemCount: repuestosVisibles.length,
+                                itemBuilder: (context, index) {
+                                  final item = repuestosVisibles[index];
+                                  return Card(
+                                    margin: const EdgeInsets.only(bottom: 12),
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(14),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Expanded(
+                                                child: Text(
+                                                  item.categoria,
+                                                  style: const TextStyle(
+                                                    fontWeight: FontWeight.bold,
+                                                    fontSize: 16,
+                                                  ),
+                                                ),
+                                              ),
+                                              Container(
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                      horizontal: 8,
+                                                      vertical: 4,
+                                                    ),
+                                                decoration: BoxDecoration(
+                                                  color: AppTheme.bordeSutil,
+                                                  borderRadius:
+                                                      BorderRadius.circular(6),
+                                                ),
+                                                child: Text(
+                                                  'Cada ${item.pautaKm ~/ 1000}k km',
+                                                  style: const TextStyle(
+                                                    fontSize: 12,
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                          const SizedBox(height: 10),
+                                          InkWell(
+                                            borderRadius: BorderRadius.circular(
+                                              8,
+                                            ),
+                                            onTap: () => _copiarCodigo(
+                                              context,
+                                              'OEM ${item.categoria}',
+                                              item.codigoOem,
+                                            ),
+                                            child: Container(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    horizontal: 12,
+                                                    vertical: 8,
+                                                  ),
+                                              decoration: BoxDecoration(
+                                                color: AppTheme.ambarTaller
+                                                    .withValues(alpha: 0.14),
+                                                borderRadius:
+                                                    BorderRadius.circular(8),
+                                                border: Border.all(
+                                                  color: AppTheme.ambarTaller,
+                                                ),
+                                              ),
+                                              child: Row(
+                                                mainAxisSize: MainAxisSize.min,
+                                                children: [
+                                                  const Text(
+                                                    'OEM: ',
+                                                    style: TextStyle(
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                      color:
+                                                          AppTheme.ambarTaller,
+                                                    ),
+                                                  ),
+                                                  Text(
+                                                    item.codigoOem,
+                                                    style: const TextStyle(
+                                                      fontFamily: 'monospace',
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                      fontSize: 15,
+                                                    ),
+                                                  ),
+                                                  const SizedBox(width: 8),
+                                                  const Icon(
+                                                    Icons.copy,
+                                                    size: 16,
+                                                    color: AppTheme.ambarTaller,
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+                                          const SizedBox(height: 8),
+                                          Text(
+                                            item.especificacion,
+                                            style: const TextStyle(
+                                              color: AppTheme.textoSecundario,
+                                              fontSize: 13,
+                                            ),
+                                          ),
+                                          if (item.equivalentes.isNotEmpty) ...[
+                                            const Divider(height: 20),
+                                            const Text(
+                                              'Equivalentes (toca para copiar):',
+                                              style: TextStyle(
+                                                fontWeight: FontWeight.w600,
+                                                fontSize: 12,
+                                                color: AppTheme.textoSecundario,
+                                              ),
+                                            ),
+                                            const SizedBox(height: 8),
+                                            Wrap(
+                                              spacing: 8,
+                                              runSpacing: 6,
+                                              children: item.equivalentes.map((
+                                                eq,
+                                              ) {
+                                                return ActionChip(
+                                                  backgroundColor:
+                                                      AppTheme.fondoPrincipal,
+                                                  side: const BorderSide(
+                                                    color: AppTheme.bordeSutil,
+                                                  ),
+                                                  label: Text(
+                                                    '${eq.marca}: ${eq.codigo}',
+                                                  ),
+                                                  onPressed: () =>
+                                                      _copiarCodigo(
+                                                        context,
+                                                        eq.marca,
+                                                        eq.codigo,
+                                                      ),
+                                                );
+                                              }).toList(),
+                                            ),
+                                          ],
+                                        ],
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
+                      ),
+                    ],
                   ),
 
                   // PESTAÑA 2: FLUIDOS Y CAPACIDADES
@@ -291,6 +377,27 @@ class FichaTecnicaScreen extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildPautaChip(String etiqueta, int? valorPauta) {
+    final seleccionado = _pautaSeleccionada == valorPauta;
+    return ChoiceChip(
+      label: Text(etiqueta),
+      selected: seleccionado,
+      selectedColor: AppTheme.ambarTaller,
+      backgroundColor: AppTheme.superficieTarjeta,
+      labelStyle: TextStyle(
+        color: seleccionado ? Colors.black : Colors.white,
+        fontWeight: seleccionado ? FontWeight.bold : FontWeight.normal,
+        fontSize: 12,
+      ),
+      side: BorderSide(
+        color: seleccionado ? AppTheme.ambarTaller : AppTheme.bordeSutil,
+      ),
+      onSelected: (_) {
+        setState(() => _pautaSeleccionada = valorPauta);
+      },
     );
   }
 }
