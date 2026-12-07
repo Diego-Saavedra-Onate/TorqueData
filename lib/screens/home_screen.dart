@@ -6,6 +6,7 @@ import '../services/catalogo_service.dart';
 import '../services/update_service.dart';
 import 'admin_carga_screen.dart';
 import 'ficha_tecnica_screen.dart';
+import 'modelos_marca_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -24,7 +25,6 @@ class _HomeScreenState extends State<HomeScreen> {
   bool _cargando = true;
   bool _mostrarGuiaInicial = true;
   String _textoBusqueda = '';
-  String _marcaFiltro = 'Todas';
 
   @override
   void initState() {
@@ -153,33 +153,27 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             const SizedBox(height: 10),
             const Text(
-              'Manual técnico de bolsillo para consulta de especificaciones de fábrica, capacidades de fluidos y códigos de repuestos.',
+              'Catálogo técnico jerárquico organizado por Marca → Modelo → Motorización.',
               style: TextStyle(color: AppTheme.textoSecundario, fontSize: 14),
             ),
             const SizedBox(height: 16),
             const _ItemGuia(
-              icono: Icons.search,
-              titulo: '1. Busca por vehículo o por código',
+              icono: Icons.grid_view,
+              titulo: '1. Navega por Marca y Modelo',
               detalle:
-                  'Escribe el modelo (ej. "Hilux") o un código de filtro (ej. "90915") para ver compatibilidades.',
+                  'Toca una marca para ver sus líneas de vehículos y motorizaciones disponibles.',
+            ),
+            const _ItemGuia(
+              icono: Icons.search,
+              titulo: '2. Búsqueda directa por código o auto',
+              detalle:
+                  'Escribe cualquier modelo, código de motor o referencia OEM/alternativa en la barra superior.',
             ),
             const _ItemGuia(
               icono: Icons.filter_alt_outlined,
-              titulo: '2. Filtra por pauta de servicio',
+              titulo: '3. Filtra por pauta de kilometraje',
               detalle:
-                  'Dentro de cada ficha puedes filtrar qué repuestos cambiar a los 10k, 20k o 40k km.',
-            ),
-            const _ItemGuia(
-              icono: Icons.copy,
-              titulo: '3. Copia códigos con un toque',
-              detalle:
-                  'Toca cualquier código OEM o alternativo para copiarlo directo al portapapeles.',
-            ),
-            const _ItemGuia(
-              icono: Icons.wifi_off,
-              titulo: '4. Funciona sin señal en el taller',
-              detalle:
-                  'Una vez sincronizado, el catálogo queda guardado localmente en tu teléfono.',
+                  'Filtra los repuestos necesarios para servicios de 10k, 20k o 40k km y cópialos con un toque.',
             ),
             const SizedBox(height: 12),
             SizedBox(
@@ -195,26 +189,26 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  List<String> get _marcasDisponibles {
-    final marcas = _catalogo.map((v) => v.marca).toSet().toList()..sort();
-    return ['Todas', ...marcas];
+  Map<String, List<VehiculoModel>> get _agrupadosPorMarca {
+    final Map<String, List<VehiculoModel>> mapa = {};
+    for (final v in _catalogo) {
+      mapa.putIfAbsent(v.marca, () => []).add(v);
+    }
+    final marcasOrdenadas = mapa.keys.toList()..sort();
+    return {for (final m in marcasOrdenadas) m: mapa[m]!};
   }
 
-  List<VehiculoModel> get _vehiculosFiltrados {
+  List<VehiculoModel> get _resultadosBusqueda {
     final query = _textoBusqueda.trim().toLowerCase();
     final queryCodigo = _textoBusqueda.trim().toUpperCase().replaceAll(
       RegExp(r'[\s\-]'),
       '',
     );
+    if (query.isEmpty) return [];
 
     return _catalogo.where((v) {
-      final coincideMarca = _marcaFiltro == 'Todas' || v.marca == _marcaFiltro;
-      if (!coincideMarca) return false;
-
-      if (query.isEmpty) return true;
-
       final textoVehiculo =
-          '${v.marca} ${v.modelo} ${v.codigoMotor} ${v.cilindrada} ${v.combustible} ${v.anios.join(" ")}'
+          '${v.marca} ${v.modelo} ${v.version} ${v.codigoMotor} ${v.cilindrada} ${v.combustible} ${v.anios.join(" ")}'
               .toLowerCase();
 
       final coincideTexto = textoVehiculo.contains(query);
@@ -288,16 +282,12 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  void _abrirFicha(VehiculoModel vehiculo) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => FichaTecnicaScreen(vehiculo: vehiculo)),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    final listaVisible = _vehiculosFiltrados;
+    final gruposMarca = _agrupadosPorMarca;
+    final marcas = gruposMarca.keys.toList();
+    final resultados = _resultadosBusqueda;
+    final enModoBusqueda = _textoBusqueda.trim().isNotEmpty;
     final hayUpdate = _updateInfo?.hayActualizacion ?? false;
 
     return Scaffold(
@@ -388,82 +378,39 @@ class _HomeScreenState extends State<HomeScreen> {
           ? const Center(child: CircularProgressIndicator())
           : Column(
               children: [
-                // ZONA SUPERIOR FIJA: BUSCADOR ÚNICO + FILTRO DE MARCAS
+                // BUSCADOR GLOBAL ÚNICO
                 Container(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 10),
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
                   decoration: const BoxDecoration(
                     color: AppTheme.superficieTarjeta,
                     border: Border(
                       bottom: BorderSide(color: AppTheme.bordeSutil),
                     ),
                   ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      TextField(
-                        controller: _busquedaCtrl,
-                        onChanged: (val) =>
-                            setState(() => _textoBusqueda = val),
-                        decoration: InputDecoration(
-                          hintText: 'Buscar modelo, motor o código OEM...',
-                          hintStyle: const TextStyle(fontSize: 14),
-                          prefixIcon: const Icon(
-                            Icons.search,
-                            color: AppTheme.ambarTaller,
-                          ),
-                          suffixIcon: _textoBusqueda.isNotEmpty
-                              ? IconButton(
-                                  icon: const Icon(Icons.clear),
-                                  onPressed: () {
-                                    _busquedaCtrl.clear();
-                                    setState(() => _textoBusqueda = '');
-                                  },
-                                )
-                              : null,
-                        ),
+                  child: TextField(
+                    controller: _busquedaCtrl,
+                    onChanged: (val) => setState(() => _textoBusqueda = val),
+                    decoration: InputDecoration(
+                      hintText: 'Buscar marca, modelo, motor o código OEM...',
+                      hintStyle: const TextStyle(fontSize: 14),
+                      prefixIcon: const Icon(
+                        Icons.search,
+                        color: AppTheme.ambarTaller,
                       ),
-                      const SizedBox(height: 10),
-                      SizedBox(
-                        height: 36,
-                        child: ListView.separated(
-                          scrollDirection: Axis.horizontal,
-                          itemCount: _marcasDisponibles.length,
-                          separatorBuilder: (_, __) => const SizedBox(width: 8),
-                          itemBuilder: (context, index) {
-                            final marca = _marcasDisponibles[index];
-                            final seleccionada = _marcaFiltro == marca;
-                            return ChoiceChip(
-                              label: Text(marca),
-                              selected: seleccionada,
-                              selectedColor: AppTheme.ambarTaller,
-                              backgroundColor: AppTheme.fondoPrincipal,
-                              labelStyle: TextStyle(
-                                color: seleccionada
-                                    ? Colors.black
-                                    : Colors.white,
-                                fontWeight: seleccionada
-                                    ? FontWeight.bold
-                                    : FontWeight.normal,
-                                fontSize: 13,
-                              ),
-                              side: BorderSide(
-                                color: seleccionada
-                                    ? AppTheme.ambarTaller
-                                    : AppTheme.bordeSutil,
-                              ),
-                              onSelected: (_) {
-                                setState(() => _marcaFiltro = marca);
+                      suffixIcon: enModoBusqueda
+                          ? IconButton(
+                              icon: const Icon(Icons.clear),
+                              onPressed: () {
+                                _busquedaCtrl.clear();
+                                setState(() => _textoBusqueda = '');
                               },
-                            );
-                          },
-                        ),
-                      ),
-                    ],
+                            )
+                          : null,
+                    ),
                   ),
                 ),
 
-                // GUÍA RÁPIDA DESCARTABLE
-                if (_mostrarGuiaInicial)
+                if (_mostrarGuiaInicial && !enModoBusqueda)
                   Container(
                     margin: const EdgeInsets.fromLTRB(16, 12, 16, 2),
                     padding: const EdgeInsets.all(12),
@@ -488,7 +435,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Guía Rápida de Uso',
+                                'Catálogo Técnico Jerárquico',
                                 style: TextStyle(
                                   fontWeight: FontWeight.bold,
                                   fontSize: 13,
@@ -497,7 +444,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                               SizedBox(height: 3),
                               Text(
-                                'Selecciona un vehículo o busca por código de filtro para ver repuestos OEM, equivalentes, litros de aceite y torques. Toca cualquier código para copiarlo.',
+                                'Elige una marca para explorar sus modelos y motorizaciones, o busca directamente por código OEM arriba.',
                                 style: TextStyle(fontSize: 12, height: 1.3),
                               ),
                             ],
@@ -519,182 +466,217 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
 
-                // ENCABEZADO DE RESULTADOS
+                // ENCABEZADO DE SECCIÓN
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        _textoBusqueda.isEmpty && _marcaFiltro == 'Todas'
-                            ? 'Vehículos Registrados (${listaVisible.length})'
-                            : 'Resultados (${listaVisible.length})',
+                        enModoBusqueda
+                            ? 'Resultados directos (${resultados.length})'
+                            : 'Marcas Disponibles (${marcas.length})',
                         style: const TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.bold,
                           color: AppTheme.textoSecundario,
                         ),
                       ),
-                      if (_marcaFiltro != 'Todas' || _textoBusqueda.isNotEmpty)
-                        GestureDetector(
-                          onTap: () {
-                            _busquedaCtrl.clear();
-                            setState(() {
-                              _textoBusqueda = '';
-                              _marcaFiltro = 'Todas';
-                            });
-                          },
-                          child: const Text(
-                            'Limpiar filtros',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: AppTheme.ambarTaller,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
+                      Text(
+                        '${_catalogo.length} fichas en total',
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: AppTheme.textoSecundario,
                         ),
+                      ),
                     ],
                   ),
                 ),
 
-                // LISTA DIRECTA DE VEHÍCULOS
+                // CONTENIDO PRINCIPAL: GRILLA DE MARCAS O RESULTADOS DE BÚSQUEDA
                 Expanded(
                   child: RefreshIndicator(
                     onRefresh: _cargarCatalogo,
-                    child: listaVisible.isEmpty
-                        ? ListView(
-                            children: const [
-                              SizedBox(height: 60),
-                              Icon(
-                                Icons.car_repair_outlined,
-                                size: 48,
-                                color: AppTheme.textoSecundario,
-                              ),
-                              SizedBox(height: 12),
-                              Center(
-                                child: Text(
-                                  'No se encontraron vehículos.',
-                                  style: TextStyle(
-                                    color: AppTheme.textoSecundario,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          )
-                        : ListView.builder(
-                            padding: const EdgeInsets.fromLTRB(16, 6, 16, 20),
-                            itemCount: listaVisible.length,
-                            itemBuilder: (context, index) {
-                              final v = listaVisible[index];
-                              final matchCodigo = _obtenerCoincidenciaCodigo(v);
-
-                              return Card(
-                                margin: const EdgeInsets.only(bottom: 10),
-                                child: InkWell(
-                                  borderRadius: BorderRadius.circular(12),
-                                  onTap: () => _abrirFicha(v),
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(14),
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Row(
-                                          children: [
-                                            Container(
-                                              padding: const EdgeInsets.all(10),
-                                              decoration: BoxDecoration(
-                                                color: AppTheme.bordeSutil,
-                                                borderRadius:
-                                                    BorderRadius.circular(10),
-                                              ),
-                                              child: const Icon(
-                                                Icons.directions_car,
-                                                color: AppTheme.ambarTaller,
-                                                size: 22,
-                                              ),
-                                            ),
-                                            const SizedBox(width: 12),
-                                            Expanded(
-                                              child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  Text(
-                                                    '${v.marca} ${v.modelo}',
-                                                    style: const TextStyle(
-                                                      fontWeight:
-                                                          FontWeight.bold,
-                                                      fontSize: 16,
-                                                    ),
-                                                  ),
-                                                  const SizedBox(height: 2),
-                                                  Text(
-                                                    v.etiquetaMotor,
-                                                    style: const TextStyle(
-                                                      fontSize: 13,
-                                                      color: AppTheme
-                                                          .textoSecundario,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                            const Icon(
-                                              Icons.chevron_right,
-                                              color: AppTheme.textoSecundario,
-                                            ),
-                                          ],
-                                        ),
-                                        const SizedBox(height: 10),
-                                        Wrap(
-                                          spacing: 6,
-                                          runSpacing: 6,
-                                          children: [
-                                            _MiniBadge(
-                                              texto:
-                                                  'Aceite ${v.viscosidadAceite} (${v.litrosConFiltro}L)',
-                                            ),
-                                            _MiniBadge(
-                                              texto:
-                                                  '${v.repuestos.length} repuestos OEM',
-                                            ),
-                                          ],
-                                        ),
-                                        if (matchCodigo != null) ...[
-                                          const SizedBox(height: 8),
-                                          Container(
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 8,
-                                              vertical: 4,
-                                            ),
-                                            decoration: BoxDecoration(
-                                              color: AppTheme.ambarTaller
-                                                  .withValues(alpha: 0.15),
-                                              borderRadius:
-                                                  BorderRadius.circular(6),
-                                            ),
-                                            child: Text(
-                                              matchCodigo,
-                                              style: const TextStyle(
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.bold,
-                                                color: AppTheme.ambarTaller,
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              );
-                            },
-                          ),
+                    child: enModoBusqueda
+                        ? _buildListaResultados(resultados)
+                        : _buildGrillaMarcas(marcas, gruposMarca),
                   ),
                 ),
               ],
             ),
+    );
+  }
+
+  Widget _buildGrillaMarcas(
+    List<String> marcas,
+    Map<String, List<VehiculoModel>> gruposMarca,
+  ) {
+    return GridView.builder(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        crossAxisSpacing: 12,
+        mainAxisSpacing: 12,
+        childAspectRatio: 1.45,
+      ),
+      itemCount: marcas.length,
+      itemBuilder: (context, index) {
+        final marca = marcas[index];
+        final vehiculos = gruposMarca[marca]!;
+        final cantidadModelos = vehiculos.map((v) => v.modelo).toSet().length;
+
+        return Card(
+          margin: EdgeInsets.zero,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(12),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => ModelosMarcaScreen(
+                    marca: marca,
+                    vehiculosMarca: vehiculos,
+                  ),
+                ),
+              );
+            },
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      CircleAvatar(
+                        radius: 18,
+                        backgroundColor: AppTheme.bordeSutil,
+                        child: Text(
+                          marca.substring(0, 1).toUpperCase(),
+                          style: const TextStyle(
+                            color: AppTheme.ambarTaller,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                          ),
+                        ),
+                      ),
+                      const Icon(
+                        Icons.chevron_right,
+                        color: AppTheme.textoSecundario,
+                        size: 20,
+                      ),
+                    ],
+                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        marca,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        '$cantidadModelos ${cantidadModelos == 1 ? "modelo" : "modelos"} · ${vehiculos.length} ${vehiculos.length == 1 ? "versión" : "versiones"}',
+                        style: const TextStyle(
+                          fontSize: 11,
+                          color: AppTheme.textoSecundario,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildListaResultados(List<VehiculoModel> resultados) {
+    if (resultados.isEmpty) {
+      return ListView(
+        children: const [
+          SizedBox(height: 60),
+          Icon(
+            Icons.car_repair_outlined,
+            size: 48,
+            color: AppTheme.textoSecundario,
+          ),
+          SizedBox(height: 12),
+          Center(
+            child: Text(
+              'No se encontraron coincidencias.',
+              style: TextStyle(color: AppTheme.textoSecundario),
+            ),
+          ),
+        ],
+      );
+    }
+
+    return ListView.builder(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
+      itemCount: resultados.length,
+      itemBuilder: (context, index) {
+        final v = resultados[index];
+        final matchCodigo = _obtenerCoincidenciaCodigo(v);
+
+        return Card(
+          margin: const EdgeInsets.only(bottom: 10),
+          child: ListTile(
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 14,
+              vertical: 6,
+            ),
+            leading: const CircleAvatar(
+              backgroundColor: AppTheme.bordeSutil,
+              child: Icon(Icons.directions_car, color: AppTheme.ambarTaller),
+            ),
+            title: Text(
+              v.tituloCompleto,
+              style: const TextStyle(fontWeight: FontWeight.bold),
+            ),
+            subtitle: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  v.etiquetaMotor,
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: AppTheme.textoSecundario,
+                  ),
+                ),
+                if (matchCodigo != null) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    matchCodigo,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                      color: AppTheme.ambarTaller,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => FichaTecnicaScreen(vehiculo: v),
+                ),
+              );
+            },
+          ),
+        );
+      },
     );
   }
 }
@@ -742,28 +724,6 @@ class _ItemGuia extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _MiniBadge extends StatelessWidget {
-  final String texto;
-
-  const _MiniBadge({required this.texto});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-      decoration: BoxDecoration(
-        color: AppTheme.fondoPrincipal,
-        borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: AppTheme.bordeSutil),
-      ),
-      child: Text(
-        texto,
-        style: const TextStyle(fontSize: 11, color: AppTheme.textoSecundario),
       ),
     );
   }

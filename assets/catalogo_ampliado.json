@@ -1,0 +1,480 @@
+[
+  {
+    "id": "toyota_hilux_2016_2023_2gd_ftv",
+    "marca": "Toyota",
+    "modelo": "Hilux",
+    "version": "DX / SR 2.4 TD",
+    "generacion": "AN120 / AN130 (Revo)",
+    "anios": [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023],
+    "codigo_motor": "2GD-FTV",
+    "cilindrada": "2.4L",
+    "combustible": "Diésel",
+    "viscosidad_aceite": "5W-30",
+    "norma_aceite": "ACEA C2 / API CF-4",
+    "litros_con_filtro": 7.5,
+    "litros_sin_filtro": 7.0,
+    "refrigerante": "Toyota Super Long Life Rosado (8.4 L)",
+    "aceite_caja": "75W-90 GL-4 Manual 6Vel (2.2 L)",
+    "aceite_diferencial": "75W-85 GL-5 (3.6 L)",
+    "liquido_frenos": "DOT 4",
+    "torque_carter_nm": 38,
+    "torque_rueda_nm": 105,
+    "repuestos": [
+      {
+        "categoria": "Filtro de Aceite",
+        "codigo_oem": "90915-YZZD2",
+        "pauta_km": 10000,
+        "especificacion": "Blindado · Rosca 3/4-16 UNF",
+        "equivalentes": [
+          { "marca": "Mann-Filter", "codigo": "W 712/83" },
+          { "marca": "Bosch", "codigo": "0 986 AF1 042" }
+        ]
+      },
+      {
+        "categoria": "Filtro de Petróleo",
+        "codigo_oem": "23390-0L070",
+        "pauta_km": 20000,
+        "especificacion": "Cartucho separador de agua",
+        "equivalentes": [
+          { "marca": "Mann-Filter", "codigo": "PU 8028" },
+          { "marca": "Mahle", "codigo": "KX 500D" }
+        ]
+      }
+    ],
+    "notas_tecnicas": [
+      "Mismos filtros y capacidad de cárter que la versión 2.8L 1GD-FTV.",
+      "Purgar cebador manual hasta que quede firme antes de dar arranque."
+    ]
+  },
+  {
+    "id": "toyota_rav4_2019_2025_m20a_fks",
+    "marca": "Toyota",
+    "modelo": "RAV4",
+    "version": "LE / XLE 2.0",
+    "generacion": "XA50 (5ta Gen)",
+    "anios": [2019, 2020, 2021, 2022, 2023, 2024, 2025],
+    "codigo_motor": "M20A-FKS",
+    "cilindrada": "2.0L Dynamic Force",
+    "combustible": "Bencina",
+    "viscosidad_aceite": "0W-16 / 0W-20",
+    "norma_aceite": "API SP / ILSAC GF-6B",
+    "litros_con_filtro": 4.3,
+    "litros_sin_filtro": 4.0,
+    "refrigerante": "Toyota Super Long Life Rosado (5.9 L)",
+    "aceite_caja": "Toyota CVT Fluid FE (7.9 L total)",
+    "aceite_diferencial": "75W-85 GL-5 (0.5 L en versiones AWD)",
+    "liquido_frenos": "DOT 4",
+    "torque_carter_nm": 40,
+    "torque_rueda_nm": 103,
+    "repuestos": [
+      {
+        "categoria": "Filtro de Aceite",
+        "codigo_oem": "90915-YZZN1",
+        "pauta_km": 10000,
+        "especificacion": "Blindado compacto · Rosca 3/4-16 UNF",
+        "equivalentes": [
+          { "marca": "Mann-Filter", "codigo": "W 6018" },
+          { "marca": "Mahle", "codigo": "OC 1420" }
+        ]
+      },
+      {
+        "categoria": "Filtro de Aire",
+        "codigo_oem": "17801-25020",
+        "pauta_km": 20000,
+        "especificacion": "Panel rectangular · 270 x 150 mm",
+        "equivalentes": [
+          { "marca": "Mann-Filter", "codigo": "C 27 009" },
+          { "marca": "Bosch", "codigo": "F 026 400 662" }
+        ]
+      },
+      {
+        "categoria": "Bujías de Encendido (x4)",
+        "codigo_oem": "90919-01289",
+        "pauta_km": 40000,
+        "especificacion": "Iridium · Calibración 0.8 mm",
+        "equivalentes": [
+          { "marca": "Denso", "codigo": "FC20HR-Q8" },
+          { "marca": "NGK", "codigo": "DILKAR8J9G" }
+        ]
+      }
+    ],
+    "notas_tecnicas": [
+      "Utiliza inyección mixta D-4S (directa + multipunto) y bomba de agua eléctrica.",
+      "Preferir 0W-16 o 0W-20 sintético para correcto funcionamiento del VVT-iE."
+    ]
+  },
+  {
+    "id": "mitsubishi_montero_sport_2017_2024_4n15",
+    "marca": "Mitsubishi",
+    "modelo": "Montero Sport",
+    "version": "GLS 2.4 TD 4x4",
+    "generacion": "KR / KS",
+    "anios": [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024],
+    "codigo_motor": "4N15",
+    "cilindrada": "2.4L MIVEC",
+    "combustible": "Diésel",
+    "viscosidad_aceite": "5W-30",
+    "norma_aceite": "ACEA C3 (Bajo en cenizas DPF)",
+    "litros_con_filtro": 8.3,
+    "litros_sin_filtro": 7.8,
+    "refrigerante": "Mitsubishi DiaQueen Super Long Life (9.0 L)",
+    "aceite_caja": "ATF-MA1 Automática 8Vel (9.6 L)",
+    "aceite_diferencial": "80W-90 GL-5 (Del: 1.2 L / Tras: 2.6 L)",
+    "liquido_frenos": "DOT 4",
+    "torque_carter_nm": 39,
+    "torque_rueda_nm": 118,
+    "repuestos": [
+      {
+        "categoria": "Filtro de Aceite",
+        "codigo_oem": "1230A182",
+        "pauta_km": 10000,
+        "especificacion": "Blindado · Rosca M26x1.5",
+        "equivalentes": [
+          { "marca": "Mann-Filter", "codigo": "W 920/48" },
+          { "marca": "Sakura", "codigo": "C-1017" }
+        ]
+      },
+      {
+        "categoria": "Filtro de Aire",
+        "codigo_oem": "1500A608",
+        "pauta_km": 20000,
+        "especificacion": "Panel rectangular con marco plástico",
+        "equivalentes": [
+          { "marca": "Mann-Filter", "codigo": "C 25 024" },
+          { "marca": "Mahle", "codigo": "LX 4345" }
+        ]
+      },
+      {
+        "categoria": "Filtro de Petróleo",
+        "codigo_oem": "1770A233",
+        "pauta_km": 20000,
+        "especificacion": "Cartucho separador de agua",
+        "equivalentes": [
+          { "marca": "Mann-Filter", "codigo": "PU 8014" },
+          { "marca": "Bosch", "codigo": "F 026 402 836" }
+        ]
+      }
+    ],
+    "notas_tecnicas": [
+      "Comparte tren motriz MIVEC 4N15 con L200 Katana/Dakar.",
+      "Verificar nivel de ATF de caja de 8 velocidades a temperatura entre 40°C y 45°C."
+    ]
+  },
+  {
+    "id": "jeep_compass_2018_2022_tigershark_2_4",
+    "marca": "Jeep",
+    "modelo": "Compass",
+    "version": "Longitude / Limited 2.4",
+    "generacion": "MP (Pre-Restyling)",
+    "anios": [2018, 2019, 2020, 2021, 2022],
+    "codigo_motor": "Tigershark 2.4 MultiAir",
+    "cilindrada": "2.4L",
+    "combustible": "Bencina",
+    "viscosidad_aceite": "0W-20",
+    "norma_aceite": "Chrysler MS-6395 / API SN",
+    "litros_con_filtro": 5.2,
+    "litros_sin_filtro": 4.9,
+    "refrigerante": "Mopar OAT 10 Años Púrpura (6.8 L)",
+    "aceite_caja": "Mopar ZF 8&9 Speed ATF (6.0 L)",
+    "aceite_diferencial": "75W-90 GL-5 (0.6 L en versiones 4x4)",
+    "liquido_frenos": "DOT 4",
+    "torque_carter_nm": 27,
+    "torque_rueda_nm": 140,
+    "repuestos": [
+      {
+        "categoria": "Filtro de Aceite",
+        "codigo_oem": "4884899AC",
+        "pauta_km": 10000,
+        "especificacion": "Blindado · Rosca M22x1.5",
+        "equivalentes": [
+          { "marca": "Mann-Filter", "codigo": "W 7030" },
+          { "marca": "Mopar", "codigo": "MO-899" }
+        ]
+      },
+      {
+        "categoria": "Filtro de Aire",
+        "codigo_oem": "68247339AA",
+        "pauta_km": 20000,
+        "especificacion": "Panel rectangular · 220 x 195 mm",
+        "equivalentes": [
+          { "marca": "Mann-Filter", "codigo": "C 22 037" },
+          { "marca": "Bosch", "codigo": "0 986 AF3 367" }
+        ]
+      },
+      {
+        "categoria": "Bujías de Encendido (x4)",
+        "codigo_oem": "SP149125AE",
+        "pauta_km": 40000,
+        "especificacion": "Iridium · Calibración 1.1 mm",
+        "equivalentes": [
+          { "marca": "NGK", "codigo": "SILZKR7B11" }
+        ]
+      }
+    ],
+    "notas_tecnicas": [
+      "El sistema electrohidráulico MultiAir exige estrictamente 0W-20 para no trabar actuadores.",
+      "No mezclar refrigerante OAT Mopar púrpura con refrigerantes convencionales."
+    ]
+  },
+  {
+    "id": "jeep_renegade_2016_2022_etorq_1_8",
+    "marca": "Jeep",
+    "modelo": "Renegade",
+    "version": "Sport 1.8",
+    "generacion": "BU",
+    "anios": [2016, 2017, 2018, 2019, 2020, 2021, 2022],
+    "codigo_motor": "E.torQ Evo 1.8 16V",
+    "cilindrada": "1.8L",
+    "combustible": "Bencina",
+    "viscosidad_aceite": "5W-30",
+    "norma_aceite": "API SN / ILSAC GF-5 / Fiat 9.55535-G1",
+    "litros_con_filtro": 4.3,
+    "litros_sin_filtro": 4.0,
+    "refrigerante": "Paraflu UP OAT Rojo (6.0 L)",
+    "aceite_caja": "75W-85 GL-4 (1.8 L Manual)",
+    "aceite_diferencial": "Tracción Delantera 4x2",
+    "liquido_frenos": "DOT 4",
+    "torque_carter_nm": 25,
+    "torque_rueda_nm": 120,
+    "repuestos": [
+      {
+        "categoria": "Filtro de Aceite",
+        "codigo_oem": "7087808",
+        "pauta_km": 10000,
+        "especificacion": "Cartucho ecológico con o-ring",
+        "equivalentes": [
+          { "marca": "Mann-Filter", "codigo": "HU 7011 z" },
+          { "marca": "Mahle", "codigo": "OX 1018D" }
+        ]
+      },
+      {
+        "categoria": "Filtro de Aire",
+        "codigo_oem": "51977574",
+        "pauta_km": 20000,
+        "especificacion": "Panel rectangular",
+        "equivalentes": [
+          { "marca": "Mann-Filter", "codigo": "C 22 035" },
+          { "marca": "Bosch", "codigo": "0 986 B02 365" }
+        ]
+      }
+    ],
+    "notas_tecnicas": [
+      "Motor con cadena de distribución.",
+      "Torque moderado en tapa plástica del porta-filtro de aceite (25 Nm máximo)."
+    ]
+  },
+  {
+    "id": "suzuki_swift_2018_2024_k12m",
+    "marca": "Suzuki",
+    "modelo": "Swift",
+    "version": "GL / GLX 1.2",
+    "generacion": "AZG (4ta Gen)",
+    "anios": [2018, 2019, 2020, 2021, 2022, 2023, 2024],
+    "codigo_motor": "K12M DualJet",
+    "cilindrada": "1.2L",
+    "combustible": "Bencina",
+    "viscosidad_aceite": "0W-20 / 5W-30",
+    "norma_aceite": "API SN / ILSAC GF-5",
+    "litros_con_filtro": 3.3,
+    "litros_sin_filtro": 3.1,
+    "refrigerante": "Suzuki Super Long Life Azul (4.2 L)",
+    "aceite_caja": "75W GL-4 Manual 5Vel (1.5 L)",
+    "aceite_diferencial": "Integrado en transeje",
+    "liquido_frenos": "DOT 4",
+    "torque_carter_nm": 35,
+    "torque_rueda_nm": 85,
+    "repuestos": [
+      {
+        "categoria": "Filtro de Aceite",
+        "codigo_oem": "16510-61A31",
+        "pauta_km": 10000,
+        "especificacion": "Blindado · Rosca 3/4-16 UNF",
+        "equivalentes": [
+          { "marca": "Mann-Filter", "codigo": "W 67/2" },
+          { "marca": "Bosch", "codigo": "0 986 452 061" }
+        ]
+      },
+      {
+        "categoria": "Filtro de Aire",
+        "codigo_oem": "13780-52R00",
+        "pauta_km": 20000,
+        "especificacion": "Panel rectangular compacto",
+        "equivalentes": [
+          { "marca": "Mann-Filter", "codigo": "C 23 026" },
+          { "marca": "Mahle", "codigo": "LX 4519" }
+        ]
+      },
+      {
+        "categoria": "Bujías de Encendido (x4)",
+        "codigo_oem": "09482-00634",
+        "pauta_km": 40000,
+        "especificacion": "Iridium · Calibración 0.8 mm",
+        "equivalentes": [
+          { "marca": "NGK", "codigo": "ILZKR6F11" }
+        ]
+      }
+    ],
+    "notas_tecnicas": [
+      "Torque de tuercas de rueda bajo (85 Nm); evitar pistola neumática sin limitador.",
+      "Motor K12M cuenta con doble inyector por cilindro y cadena de distribución."
+    ]
+  },
+  {
+    "id": "suzuki_baleno_2017_2022_k14b",
+    "marca": "Suzuki",
+    "modelo": "Baleno",
+    "version": "GLS / GLX 1.4",
+    "generacion": "WB",
+    "anios": [2017, 2018, 2019, 2020, 2021, 2022],
+    "codigo_motor": "K14B",
+    "cilindrada": "1.4L",
+    "combustible": "Bencina",
+    "viscosidad_aceite": "5W-30",
+    "norma_aceite": "API SN / ILSAC GF-5",
+    "litros_con_filtro": 3.5,
+    "litros_sin_filtro": 3.3,
+    "refrigerante": "Suzuki Super Long Life Azul (4.5 L)",
+    "aceite_caja": "75W GL-4 Manual (1.6 L) / ATF AW-1 (5.6 L)",
+    "aceite_diferencial": "Integrado en transeje",
+    "liquido_frenos": "DOT 4",
+    "torque_carter_nm": 35,
+    "torque_rueda_nm": 85,
+    "repuestos": [
+      {
+        "categoria": "Filtro de Aceite",
+        "codigo_oem": "16510-61A31",
+        "pauta_km": 10000,
+        "especificacion": "Blindado · Rosca 3/4-16 UNF",
+        "equivalentes": [
+          { "marca": "Mann-Filter", "codigo": "W 67/2" },
+          { "marca": "Bosch", "codigo": "0 986 452 061" }
+        ]
+      },
+      {
+        "categoria": "Filtro de Aire",
+        "codigo_oem": "13780-68P00",
+        "pauta_km": 20000,
+        "especificacion": "Panel rectangular",
+        "equivalentes": [
+          { "marca": "Mann-Filter", "codigo": "C 24 033" },
+          { "marca": "Mahle", "codigo": "LX 4416" }
+        ]
+      }
+    ],
+    "notas_tecnicas": [
+      "Usa el mismo filtro de aceite W 67/2 que Swift y Grand Nomade."
+    ]
+  },
+  {
+    "id": "hyundai_tucson_2016_2021_g4na",
+    "marca": "Hyundai",
+    "modelo": "Tucson",
+    "version": "Plus / Value 2.0",
+    "generacion": "TL (3ra Gen)",
+    "anios": [2016, 2017, 2018, 2019, 2020, 2021],
+    "codigo_motor": "G4NA (Nu 2.0)",
+    "cilindrada": "2.0L",
+    "combustible": "Bencina",
+    "viscosidad_aceite": "5W-30 / 10W-30",
+    "norma_aceite": "API SN / ACEA A5/B5",
+    "litros_con_filtro": 4.0,
+    "litros_sin_filtro": 3.7,
+    "refrigerante": "Hyundai Long Life Verde (6.5 L)",
+    "aceite_caja": "Hyundai ATF SP-IV Automática 6Vel (7.1 L)",
+    "aceite_diferencial": "75W-90 GL-5 (0.6 L en versiones 4WD)",
+    "liquido_frenos": "DOT 4",
+    "torque_carter_nm": 39,
+    "torque_rueda_nm": 110,
+    "repuestos": [
+      {
+        "categoria": "Filtro de Aceite",
+        "codigo_oem": "26300-35505",
+        "pauta_km": 10000,
+        "especificacion": "Blindado · Rosca M20x1.5",
+        "equivalentes": [
+          { "marca": "Mann-Filter", "codigo": "W 811/80" },
+          { "marca": "Bosch", "codigo": "0 986 452 041" },
+          { "marca": "Mahle", "codigo": "OC 500" }
+        ]
+      },
+      {
+        "categoria": "Filtro de Aire",
+        "codigo_oem": "28113-D3300",
+        "pauta_km": 20000,
+        "especificacion": "Panel rectangular · 276 x 198 mm",
+        "equivalentes": [
+          { "marca": "Mann-Filter", "codigo": "C 28 035" },
+          { "marca": "Mahle", "codigo": "LX 4356" }
+        ]
+      },
+      {
+        "categoria": "Bujías de Encendido (x4)",
+        "codigo_oem": "18846-11070",
+        "pauta_km": 40000,
+        "especificacion": "Iridium · Calibración 1.1 mm",
+        "equivalentes": [
+          { "marca": "NGK", "codigo": "SILZKR7B11" }
+        ]
+      }
+    ],
+    "notas_tecnicas": [
+      "Filtro de aceite 26300-35505 es estándar en casi toda la gama bencinera Hyundai/Kia.",
+      "Preferir filtro original Hyundai/Mobis o Mann W 811/80 para mantener válvula antidrenaje óptima."
+    ]
+  },
+  {
+    "id": "hyundai_accent_2015_2022_g4lc",
+    "marca": "Hyundai",
+    "modelo": "Accent",
+    "version": "RB 1.4 / 1.6",
+    "generacion": "RB",
+    "anios": [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022],
+    "codigo_motor": "G4LC / G4FC",
+    "cilindrada": "1.4L / 1.6L",
+    "combustible": "Bencina",
+    "viscosidad_aceite": "5W-30 / 10W-30",
+    "norma_aceite": "API SN / ILSAC GF-5",
+    "litros_con_filtro": 3.6,
+    "litros_sin_filtro": 3.3,
+    "refrigerante": "Hyundai Long Life Verde (5.3 L)",
+    "aceite_caja": "75W-85 GL-4 Manual 6Vel (1.9 L)",
+    "aceite_diferencial": "Integrado en transeje",
+    "liquido_frenos": "DOT 4",
+    "torque_carter_nm": 39,
+    "torque_rueda_nm": 105,
+    "repuestos": [
+      {
+        "categoria": "Filtro de Aceite",
+        "codigo_oem": "26300-35505",
+        "pauta_km": 10000,
+        "especificacion": "Blindado · Rosca M20x1.5",
+        "equivalentes": [
+          { "marca": "Mann-Filter", "codigo": "W 811/80" },
+          { "marca": "Bosch", "codigo": "0 986 452 041" }
+        ]
+      },
+      {
+        "categoria": "Filtro de Aire",
+        "codigo_oem": "28113-1R100",
+        "pauta_km": 20000,
+        "especificacion": "Panel rectangular · 258 x 146 mm",
+        "equivalentes": [
+          { "marca": "Mann-Filter", "codigo": "C 26 013" },
+          { "marca": "Mahle", "codigo": "LX 3440" }
+        ]
+      },
+      {
+        "categoria": "Filtro de Bencina",
+        "codigo_oem": "31112-1R000",
+        "pauta_km": 40000,
+        "especificacion": "Cartucho sumergido en módulo de bomba",
+        "equivalentes": [
+          { "marca": "Sakura", "codigo": "FS-28180" }
+        ]
+      }
+    ],
+    "notas_tecnicas": [
+      "Motor con cadena de distribución y taqués mecánicos (sin regulación hidráulica)."
+    ]
+  }
+]

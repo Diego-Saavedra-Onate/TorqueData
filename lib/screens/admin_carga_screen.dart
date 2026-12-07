@@ -59,6 +59,25 @@ class _AdminCargaScreenState extends State<AdminCargaScreen> {
     }
   }
 
+  Future<void> _importarLoteJson() async {
+    setState(() => _guardando = true);
+    try {
+      final total = await _catalogoService.importarDesdeArchivoAsset();
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('$total vehículos importados a Firestore')),
+      );
+      Navigator.pop(context, true);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Error al importar JSON: $e')));
+    } finally {
+      if (mounted) setState(() => _guardando = false);
+    }
+  }
+
   Future<void> _guardarNuevoVehiculo() async {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _guardando = true);
@@ -179,6 +198,23 @@ class _AdminCargaScreenState extends State<AdminCargaScreen> {
                 trailing: FilledButton(
                   onPressed: _guardando ? null : _sincronizarBaseInicial,
                   child: const Text('Subir'),
+                ),
+              ),
+            ),
+            const SizedBox(height: 10),
+            Card(
+              child: ListTile(
+                leading: const Icon(
+                  Icons.data_object,
+                  color: AppTheme.ambarTaller,
+                ),
+                title: const Text('Importar Catálogo Ampliado (JSON)'),
+                subtitle: const Text(
+                  'Sube las fichas de assets/catalogo_ampliado.json',
+                ),
+                trailing: FilledButton(
+                  onPressed: _guardando ? null : _importarLoteJson,
+                  child: const Text('Importar'),
                 ),
               ),
             ),

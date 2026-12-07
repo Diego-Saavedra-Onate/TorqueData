@@ -54,6 +54,7 @@ class VehiculoModel {
   final String id;
   final String marca;
   final String modelo;
+  final String version;
   final String generacion;
   final List<int> anios;
   final String codigoMotor;
@@ -76,6 +77,7 @@ class VehiculoModel {
     required this.id,
     required this.marca,
     required this.modelo,
+    this.version = '',
     required this.generacion,
     required this.anios,
     required this.codigoMotor,
@@ -94,6 +96,9 @@ class VehiculoModel {
     required this.repuestos,
     required this.notasTecnicas,
   });
+
+  String get tituloCompleto =>
+      version.isNotEmpty ? '$marca $modelo $version' : '$marca $modelo';
 
   String get etiquetaMotor =>
       '$cilindrada $combustible ($codigoMotor) · ${anios.first}–${anios.last}';
@@ -121,6 +126,7 @@ class VehiculoModel {
       id: docId,
       marca: data['marca'] ?? '',
       modelo: data['modelo'] ?? '',
+      version: data['version'] ?? '',
       generacion: data['generacion'] ?? '',
       anios: List<int>.from(data['anios'] ?? []),
       codigoMotor: data['codigo_motor'] ?? '',
@@ -147,6 +153,7 @@ class VehiculoModel {
     'admin_key': 'TD-ADMIN-2026',
     'marca': marca,
     'modelo': modelo,
+    'version': version,
     'generacion': generacion,
     'anios': anios,
     'codigo_motor': codigoMotor,
@@ -159,7 +166,7 @@ class VehiculoModel {
     'refrigerante': refrigerante,
     'aceite_caja': aceiteCaja,
     'aceite_diferencial': aceiteDiferencial,
-    'liquido_frenos': liquidoFrenos,
+    'liquidoFrenos': liquidoFrenos,
     'torque_carter_nm': torqueCarterNm,
     'torque_rueda_nm': torqueRuedaNm,
     'repuestos': repuestos.map((e) => e.toMap()).toList(),
